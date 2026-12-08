@@ -8,7 +8,7 @@
 
 **Physics-Informed Lithography Hotspot Detection & Neural Optical Proximity Correction (OPC) with C++17 Spatial Design Rule Checking**
 
-Part of an end-to-end **Semiconductor Hardware–Software Co-Design** research suite alongside [Edge-WaferNet](https://github.com), [WaferNet-RTL](https://github.com), and [Nano-CIM](https://github.com).
+Part of an end-to-end **Semiconductor Hardware–Software Co-Design** research suite alongside [Edge-WaferNet](https://github.com/Nayyab-018/Edge-WaferNet), [WaferNet-RTL](https://github.com/Nayyab-018/WaferNet-RTL), and [Nano-CIM](https://github.com/Nayyab-018/Nano-CIM).
 
 ---
 
@@ -72,4 +72,4 @@ g++ -O3 -std=c++17 drc_checker.cpp -o drc_checker
 ## 👤 Author
 
 **Nayyab Faisal** — Independent AI & Semiconductor Hardware–Software Co-Design Researcher  
-GitHub: [@Nayyab-018](https://github.com) | Streamlit Portfolio: [share.streamlit.io/user/nayyab-018](https://streamlit.io)
+GitHub: [@Nayyab-018](https://github.com/Nayyab-018) | Streamlit Portfolio: [share.streamlit.io/user/nayyab-018](https://share.streamlit.io/user/nayyab-018)
