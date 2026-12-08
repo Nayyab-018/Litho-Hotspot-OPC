@@ -2,6 +2,7 @@
 
 **Physics-Informed Lithography Hotspot Detection & Neural Optical Proximity Correction (OPC) with C++17 Spatial Design Rule Checking**
 `Python 3.10+` · `PyTorch` · `ONNX Runtime (FP32)` · `C++17` · `Streamlit`
+
 Part of an end-to-end **Semiconductor Hardware–Software Co-Design** research suite alongside [Edge-WaferNet](https://github.com/Nayyab-018/Edge-WaferNet), [WaferNet-RTL](https://github.com/Nayyab-018/WaferNet-RTL), and [Nano-CIM](https://github.com/Nayyab-018/Nano-CIM).
 
 ---
