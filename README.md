@@ -1,11 +1,5 @@
 # 🔬 Litho-Hotspot-OPC
 
-[![Python 3.10+](https://shields.io)](https://python.org)
-[![C++17](https://shields.io)](https://isocpp.org)
-[![ONNX Runtime](https://shields.io)](https://onnxruntime.ai)
-[![Streamlit](https://shields.io)](https://streamlit.io)
-[![License: MIT](https://shields.io)](https://opensource.org)
-
 **Physics-Informed Lithography Hotspot Detection & Neural Optical Proximity Correction (OPC) with C++17 Spatial Design Rule Checking**
 
 Part of an end-to-end **Semiconductor Hardware–Software Co-Design** research suite alongside [Edge-WaferNet](https://github.com/Nayyab-018/Edge-WaferNet), [WaferNet-RTL](https://github.com/Nayyab-018/WaferNet-RTL), and [Nano-CIM](https://github.com/Nayyab-018/Nano-CIM).
