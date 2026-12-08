@@ -1,51 +1,49 @@
 # 🔬 Litho-Hotspot-OPC
 
-[![Python](https://shields.io)](https://python.org)
-[![C++](https://shields.io)](https://isocpp.org)
-[![ONNX](https://shields.io)](https://onnxruntime.ai)
+[![Python 3.10+](https://shields.io)](https://python.org)
+[![C++17](https://shields.io)](https://isocpp.org)
+[![ONNX Runtime](https://shields.io)](https://onnxruntime.ai)
+[![Streamlit](https://shields.io)](https://streamlit.io)
 [![License: MIT](https://shields.io)](https://opensource.org)
 
-An end-to-end Computational Lithography pipeline for **Lithography Hotspot Detection** and **Optical Proximity Correction (OPC)**, combining deep learning inference (`ONNX`), C++ Design Rule Checking (`DRC`), and an interactive web application.
+**Physics-Informed Lithography Hotspot Detection & Neural Optical Proximity Correction (OPC) with C++17 Spatial Design Rule Checking**
+
+Part of an end-to-end **Semiconductor Hardware–Software Co-Design** research suite alongside [Edge-WaferNet](https://github.com), [WaferNet-RTL](https://github.com), and [Nano-CIM](https://github.com).
 
 ---
 
 ## 📌 Overview
 
-As semiconductor nodes shrink, optical diffraction causes severe pattern distortions (hotspots) during photolithography. **Litho-Hotspot-OPC** addresses this by:
-1. Detecting layout hotspots using a trained neural network (`lithonet_fp32.onnx`).
-2. Applying Optical Proximity Correction (OPC) to pre-compensate mask geometries.
-3. Validating post-OPC layouts against geometric constraints using a fast C++ Design Rule Checker (`drc_checker.cpp`).
+At advanced semiconductor nodes (3nm / 2nm EUV & 193i), optical diffraction causes dense integrated circuit (IC) metal lines to pinch or bridge during photolithography. **Litho-Hotspot-OPC** couples Fourier optics physics with a lightweight dual-task depthwise-separable CNN (`LithoNet`) and a zero-dependency C++17 geometric verifier:
+
+1. **Fourier Diffraction & Photoresist Simulation:** Models pupil low-pass filtering ($I(x,y) = |\mathcal{F}^{-1}\{\mathcal{F}\{M\}\cdot H\}|^2$) and nonlinear resist development to expose pinching and bridging defects on $64 \times 64$ GDSII clips.
+2. **Dual-Task `LithoNet` (55.98 KB FP32 ONNX):** Simultaneously predicts lithography hotspot probability and synthesizes sub-resolution mask corrections ($\Delta M$) trained end-to-end through the differentiable optical simulator.
+3. **Zero-Dependency C++17 Spatial DRC (`drc_checker.cpp`):** Verifies minimum metal width and spacing design rules before and after AI-OPC in microseconds.
+4. **Interactive Fab Dashboard (`app.py`):** Streamlit simulator for inspecting IC layout clips, aerial prints, and post-OPC pattern fidelity.
 
 ---
 
-## 🏗️ System Architecture & Repository Structure
+## 🏗️ Repository Structure
 
-| Component / File | Tech Stack | Role & Description |
-| :--- | :--- | :--- |
-| **`Litho_Hotspot_OPC.ipynb`** | Python, Jupyter | End-to-end training, OPC optimization loop, and evaluation notebook. |
-| **`lithonet_fp32.onnx`** | ONNX (FP32) | Exported deep learning model for fast hotspot prediction / aerial image simulation. |
-| **`drc_checker.cpp`** | C++ | High-speed Design Rule Checking (DRC) engine to verify minimum spacing and width rules. |
-| **`app.py`** | Python ([Streamlit / Gradio]) | Interactive web dashboard for uploading layouts and visualizing OPC corrections. |
-| **`sample_layouts.npz`** | NumPy | Pre-packaged benchmark IC layout clips for testing and inference. |
-| **`litho_opc_results.png`** | Visual Asset | Qualitative comparison of Target Layout, Pre-OPC Wafer Image, and Post-OPC Corrected Mask. |
-| **`requirements.txt`** | Pip | Python environment dependencies. |
+* **`Litho_Hotspot_OPC.ipynb`** — Complete Google Colab notebook for physics dataset generation, `LithoNet` training, and ONNX benchmarking.
+* **`lithonet_fp32.onnx`** — Exported FP32 ONNX model (`55.98 KB`) for sub-millisecond CPU inference.
+* **`drc_checker.cpp`** — Standalone C++17 spatial Design Rule Checking (DRC) engine (`g++ -O3 -std=c++17`).
+* **`app.py`** — Interactive Streamlit web application for real-time layout inspection and AI-OPC visualization.
+* **`sample_layouts.npz`** — Packaged $64 \times 64$ IC layout clips (hotspot and clean test cases) for offline/cloud inference.
+* **`litho_opc_results.png`** — Four-panel comparison of Target GDSII Mask, Uncorrected Wafer Print, `LithoNet` AI-OPC Mask, and Restored Wafer Print.
+* **`requirements.txt`** — Python dependencies (`streamlit`, `numpy`, `onnxruntime`, `matplotlib`).
 
 ---
 
-## 📊 Benchmark Results
+## 📊 Key Specifications & Benchmark Results
 
-*(Update the values below with your exact experimental metrics)*
+* **ONNX Model Footprint:** `55.98 KB` (FP32)
+* **CPU Inference Latency:** `0.6955 ms / clip` (averaged over 1,000 runs via ONNX Runtime)
+* **Input Resolution:** $2 \times 64 \times 64$ (Binary GDSII Mask + Simulated Aerial Intensity Map)
+* **C++17 DRC Verification:** Eliminates minimum-width pinching violations after neural OPC bias correction
 
-| Metric | Pre-OPC (Baseline) | Post-OPC (`LithoNet`) | Improvement |
-| :--- | :---: | :---: | :---: |
-| **Hotspot Detection Accuracy / F1** | `[XX.X%]` | **`[XX.X%]`** | `+[X.X%]` |
-| **Edge Placement Error (EPE)** | `[XX.X nm]` | **`[XX.X nm]`** | `-[XX.X%]` |
-| **PV-Band (Process Variation)** | `[XXXX nm²]` | **`[XXXX nm²]`** | `-[XX.X%]` |
-| **DRC Violations** | `[XX]` | **`[0]`** | `-100%` |
-| **Inference Latency (`ONNX` FP32)** | — | **`[X.XX ms / clip]`** | — |
-
-### Visual Results
-![Litho OPC Results](litho_opc_results.png)
+### Qualitative Results
+![Litho-Hotspot-OPC Results](litho_opc_results.png)
 
 ---
 
@@ -57,34 +55,21 @@ git clone https://github.com
 cd Litho-Hotspot-OPC
 ```
 
-### 2. Install Python Dependencies
+### 2. Install Python Dependencies & Launch Streamlit App
 ```bash
 pip install -r requirements.txt
-```
-
-### 3. Compile the C++ DRC Checker
-```bash
-g++ -O3 drc_checker.cpp -o drc_checker
-```
-
-### 4. Run the Interactive App
-```bash
-# If using Streamlit:
 streamlit run app.py
-
-# If using Gradio / Flask:
-python app.py
 ```
 
----
-
-## 🧪 Running the Notebook
-To inspect model training, load `sample_layouts.npz`, or regenerate `litho_opc_results.png`:
+### 3. Compile & Run the C++17 Spatial DRC Engine
 ```bash
-jupyter notebook Litho_Hotspot_OPC.ipynb
+g++ -O3 -std=c++17 drc_checker.cpp -o drc_checker
+./drc_checker
 ```
 
 ---
 
-## 🤝 Contributing
-Contributions, issues, and feature requests are welcome! Feel free to open a pull request or submit an issue.
+## 👤 Author
+
+**Nayyab Faisal** — Independent AI & Semiconductor Hardware–Software Co-Design Researcher  
+GitHub: [@Nayyab-018](https://github.com) | Streamlit Portfolio: [share.streamlit.io/user/nayyab-018](https://streamlit.io)
